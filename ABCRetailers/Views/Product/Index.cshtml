@@ -1,0 +1,54 @@
+﻿@model IEnumerable<ABCRetailers.Models.Product>
+
+@{
+    ViewData["Title"] = "Products";
+}
+
+<h2 class="mb-4">Products</h2>
+
+<a asp-action="Create" class="btn btn-primary mb-3">
+    <i class="fas fa-plus"></i> Add Product
+</a>
+
+<div class="row row-cols-1 row-cols-md-3 g-4">
+    @foreach (var item in Model)
+    {
+        <div class="col">
+            <div class="card h-100 shadow-sm">
+                @if (!string.IsNullOrEmpty(item.ProductImageUrl))
+                {
+                    <img src="@item.ProductImageUrl" class="card-img-top" alt="@item.ProductName" style="height:200px; object-fit:cover;" />
+                }
+                else
+                {
+                    <div class="bg-light d-flex align-items-center justify-content-center" style="height:200px;">
+                        <i class="fas fa-image fa-3x text-muted"></i>
+                    </div>
+                }
+
+                <div class="card-body">
+                    <h5 class="card-title">@item.ProductName</h5>
+                    <p class="card-text text-truncate">@item.Description</p>
+                    <p class="mb-1"><strong>Price:</strong> @item.Price.ToString("C")</p>
+                    <p>
+                        <strong>Stock:</strong>
+                        <span class="badge bg-@(item.StockAvailable > 10 ? "success" : item.StockAvailable > 0 ? "warning" : "danger")">
+                            @item.StockAvailable
+                        </span>
+                    </p>
+                </div>
+
+                <div class="card-footer d-flex justify-content-between">
+                    <a asp-action="Edit" asp-route-rowKey="@item.RowKey" class="btn btn-sm btn-outline-primary">
+                        <i class="fas fa-edit"></i> Edit
+                    </a>
+                    <form asp-action="Delete" asp-route-rowKey="@item.RowKey" method="post" class="d-inline">
+                        <button type="submit" class="btn btn-sm btn-outline-danger" onclick="return confirm('Are you sure you want to delete this product?');">
+                            <i class="fas fa-trash"></i> Delete
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    }
+</div>
